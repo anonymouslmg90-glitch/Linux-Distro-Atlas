@@ -170,7 +170,18 @@ function vitePluginPublicPlatformConfig(): Plugin {
 
 const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
+const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1];
+
+const githubPagesBase =
+  process.env.GITHUB_ACTIONS &&
+  repositoryName &&
+  !repositoryName.endsWith(".github.io")
+    ? `/${repositoryName}/`
+    : "/";
+
 export default defineConfig({
+base: githubPagesBase,
+
   plugins,
   resolve: {
     alias: {
