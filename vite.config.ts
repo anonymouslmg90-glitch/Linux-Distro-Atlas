@@ -180,7 +180,7 @@ const githubPagesBase =
     : "/";
 
 export default defineConfig({
-base: githubPagesBase,
+base: "/Linux-Distro-Atlas/",
 
   plugins,
   resolve: {
